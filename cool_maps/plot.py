@@ -1030,7 +1030,7 @@ def _bind_escape_hatch_methods(ax, engine_name, basemap_obj=None):
 
 def _preprocess_elevation(elevation, method):
     """Apply log transform and land masking to elevation array before plotting."""
-    elevation = np.array(elevation, copy=True)
+    elevation = np.array(elevation, dtype=float, copy=True)
     if method in ["blues_log", "topo_log", "topofull_log"]:
         elevation[np.abs(elevation) < 1] = 0
         elevation[elevation > 0] = np.log10(elevation[elevation > 0])
